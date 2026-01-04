@@ -62,7 +62,11 @@ const getTranscript = async () => {
     return "";
   }
 
-  button.click();
+  const isAlreadyOpen = !!document.querySelector("ytd-transcript-renderer");
+
+  if (!isAlreadyOpen) {
+    button.click();
+  }
 
   try {
     transcriptRenderer = await new Promise((resolve, reject) => {
@@ -99,6 +103,10 @@ const getTranscript = async () => {
     const textElement = segment.querySelector("yt-formatted-string");
     return textElement ? textElement.textContent.trim() : "";
   });
+
+  if (!isAlreadyOpen) {
+    button.click();
+  }
 
   return transcriptTexts.join("\n");
 };
